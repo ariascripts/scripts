@@ -16,9 +16,9 @@ local LOG_STOCKPILE = 131813
 API.Write_LoopyLoop(true)
 while API.Read_LoopyLoop() do
     if Inventory:IsFull() then
-        if Inventory:GetItemAmount("Fir logs") > 0 then
+        if Inventory:GetItemAmount("Fir logs") > 0 or Inventory:GetItemAmount("Hearty fir logs") > 0 then
             print("Splitting logs")
-            if API.ReadPlayerAnim() ~= 36409 then --log splitting animation
+            if not API.CheckAnim(100) then
                 if API.DoAction_Object1(0x3b, API.OFF_ACT_GeneralObject_route0, { LOG_SPLITTING_STUMP }, 30) then
                     API.RandomSleep2(3000, 50, 3000)
                     API.WaitUntilMovingEnds(10,4)
